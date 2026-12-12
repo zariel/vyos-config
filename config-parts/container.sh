@@ -49,3 +49,22 @@ set container name roon-discovery entrypoint '/bin/sh /usr/local/bin/start-roon-
 set container name roon-discovery volume startup source '/config/scripts/start-roon-discovery.sh'
 set container name roon-discovery volume startup destination '/usr/local/bin/start-roon-discovery'
 set container name roon-discovery volume startup mode 'ro'
+
+# Writable BIND primary for DHCP DDNS. The DNS VMs replicate its zones, and the
+# NixOS gateway takes over this address, TSIG key and zone set at cutover.
+set container name dhcp-dns description 'DHCP DDNS primary'
+set container name dhcp-dns image 'docker.io/internetsystemsconsortium/bind9@sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1'
+set container name dhcp-dns network containers address '10.5.0.53'
+set container name dhcp-dns memory '0'
+set container name dhcp-dns shared-memory '0'
+set container name dhcp-dns restart 'on-failure'
+set container name dhcp-dns entrypoint '/bin/sh /usr/local/bin/start'
+set container name dhcp-dns volume start source '/config/containers/dhcp-dns/start.sh'
+set container name dhcp-dns volume start destination '/usr/local/bin/start'
+set container name dhcp-dns volume start mode 'ro'
+set container name dhcp-dns volume key source '/config/containers/dhcp-dns/kea-ddns.key'
+set container name dhcp-dns volume key destination '/run/key/kea-ddns.key'
+set container name dhcp-dns volume key mode 'ro'
+set container name dhcp-dns volume data source '/config/containers/dhcp-dns/data'
+set container name dhcp-dns volume data destination '/var/lib/bind'
+set container name dhcp-dns volume data mode 'rw'

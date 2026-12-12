@@ -8,3 +8,9 @@
 !/blocky/
 !/dnsdist/
 !/dnist/
+!/dhcp-dns/
+
+# Rendered from kea-ddns.key.tmpl by apply-config.sh; holds the TSIG secret.
+/dhcp-dns/kea-ddns.key
+/dhcp-dns/*.sha256
+/dhcp-dns/data/

@@ -32,3 +32,9 @@ set firewall ipv4 name containers-wan default-action 'drop'
 
 # From CONTAINERS to TRANSIT
 set firewall ipv4 name containers-transit default-action 'drop'
+set firewall ipv4 name containers-transit rule 10 action 'accept'
+set firewall ipv4 name containers-transit rule 10 description 'DHCP zone notifications to the DNS VMs'
+set firewall ipv4 name containers-transit rule 10 source address '10.5.0.53'
+set firewall ipv4 name containers-transit rule 10 destination group network-group 'DNS_SERVERS'
+set firewall ipv4 name containers-transit rule 10 destination port '53'
+set firewall ipv4 name containers-transit rule 10 protocol 'tcp_udp'

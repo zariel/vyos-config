@@ -36,6 +36,13 @@ set firewall ipv4 name transit-containers rule 10 destination port 53
 set firewall ipv4 name transit-containers rule 10 destination address 10.5.0.4
 set firewall ipv4 name transit-containers rule 10 protocol tcp_udp
 
+set firewall ipv4 name transit-containers rule 20 action accept
+set firewall ipv4 name transit-containers rule 20 description 'DNS VMs transfer the DHCP zones'
+set firewall ipv4 name transit-containers rule 20 destination port 53
+set firewall ipv4 name transit-containers rule 20 destination address 10.5.0.53
+set firewall ipv4 name transit-containers rule 20 source group network-group DNS_SERVERS
+set firewall ipv4 name transit-containers rule 20 protocol tcp_udp
+
 set firewall ipv4 name transit-containers rule 110 action accept
 set firewall ipv4 name transit-containers rule 110 description 'Allow access to scrape dnsdist'
 set firewall ipv4 name transit-containers rule 110 destination port 8083

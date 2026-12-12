@@ -4,6 +4,27 @@
 # matchbox
 set service dhcp-server global-parameters 'option system-arch code 93 = unsigned integer 16;'
 
+# Dynamic DNS into the dhcp-dns container, mirroring the Kea D2 setup in
+# nix-ops roles/dhcp-dns: names live under <zone>.dhcp.cbannister.casa, static
+# mappings are published too, and clients never update DNS themselves.
+# Updates are off globally and enabled per subnet below.
+# The key is rendered from containers/dhcp-dns/kea-ddns.key.tmpl, readable by
+# the vyattacfg group dhcpd runs as. The standard update style writes DHCID
+# ownership records, as Kea does; VyOS's interim style would write TXT.
+set service dhcp-server dynamic-dns-update
+set service dhcp-server host-decl-name
+set service dhcp-server global-parameters 'ddns-update-style standard;'
+set service dhcp-server global-parameters 'ddns-updates off;'
+set service dhcp-server global-parameters 'ignore client-updates;'
+set service dhcp-server global-parameters 'update-static-leases on;'
+set service dhcp-server global-parameters 'include &quot;/config/containers/dhcp-dns/kea-ddns.key&quot;;'
+for ddns_zone in dhcp.cbannister.casa 0.1.10.in-addr.arpa 1.1.10.in-addr.arpa 2.1.10.in-addr.arpa 3.1.10.in-addr.arpa 4.1.10.in-addr.arpa 2.168.192.in-addr.arpa; do
+    set service dhcp-server global-parameters "zone ${ddns_zone}. { primary 10.5.0.53; key kea-ddns; }"
+done
+unset ddns_zone
+# Reservation name first, then the client's own name, then host-<ip>, as Kea does.
+set service dhcp-server global-parameters 'ddns-hostname = pick-first-value(host-decl-name, option host-name, concat(&quot;host-&quot;, binary-to-ascii(10, 8, &quot;-&quot;, leased-address)));'
+
 # Guest VLAN
 set service dhcp-server shared-network-name GUEST authoritative
 set service dhcp-server shared-network-name GUEST ping-check
@@ -12,6 +33,8 @@ set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 lease '3
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 name-server '10.254.253.53'
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 range 0 start '192.168.2.200'
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 range 0 stop '192.168.2.254'
+set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 subnet-parameters 'ddns-domainname &quot;guest.dhcp.cbannister.casa.&quot;;'
 
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-eth ip-address '192.168.2.11'
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-eth mac-address '64:4b:f0:37:f6:78'
@@ -27,6 +50,8 @@ set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 lease '28800'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 name-server '10.254.253.53'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 range 0 start '10.1.3.200'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 range 0 stop '10.1.3.254'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parameters 'ddns-domainname &quot;iot.dhcp.cbannister.casa.&quot;;'
 
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping dyson-fan-office ip-address '10.1.3.11'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping dyson-fan-office mac-address 'c8:ff:77:e2:0f:98'
@@ -55,6 +80,8 @@ set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 name-server 
 set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 ntp-server '10.5.0.10'
 set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 range 0 start '10.1.4.200'
 set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 range 0 stop '10.1.4.239'
+set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 subnet-parameters 'ddns-domainname &quot;roon.dhcp.cbannister.casa.&quot;;'
 set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 static-mapping rock ip-address '10.1.4.10'
 set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 static-mapping rock mac-address '7e:7d:c6:c7:26:ac'
 set service dhcp-server shared-network-name ROON subnet 10.1.4.0/24 static-mapping ropiee ip-address '10.1.4.11'
@@ -75,6 +102,8 @@ set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 name-server '
 set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 ntp-server '10.5.0.10'
 set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 range 0 start '10.1.0.200'
 set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 range 0 stop '10.1.0.254'
+set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 subnet-parameters 'ddns-domainname &quot;lan.dhcp.cbannister.casa.&quot;;'
 set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 subnet-parameters 'option ubnt.unifi-controller 10.1.0.23;'
 
 set service dhcp-server shared-network-name LAN subnet 10.1.0.0/24 static-mapping switch-lounge ip-address '10.1.0.12'
@@ -96,6 +125,8 @@ set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 name-serv
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 ntp-server '10.5.0.10'
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 range 0 start '10.1.1.200'
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 range 0 stop '10.1.1.254'
+set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 subnet-parameters 'ddns-domainname &quot;servers.dhcp.cbannister.casa.&quot;;'
 
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 subnet-parameters 'allow bootp;'
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 subnet-parameters 'allow booting;'
@@ -149,6 +180,8 @@ set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 name-serv
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 ntp-server '10.5.0.10'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 range 0 start '10.1.2.200'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 range 0 stop '10.1.2.254'
+set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 subnet-parameters 'ddns-domainname &quot;trusted.dhcp.cbannister.casa.&quot;;'
 
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping chris-iphone ip-address '10.1.2.10'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping chris-iphone mac-address '6c:3a:ff:28:09:e1'
