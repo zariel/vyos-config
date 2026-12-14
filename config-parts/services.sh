@@ -37,7 +37,7 @@ set service tftp-server listen-address 10.254.254.1
 
 # mDNS Repeater
 set service mdns repeater interface 'bond0.20'
-set service mdns repeater interface 'bond0.40'
+set service mdns repeater interface 'br40'
 set service mdns repeater interface 'bond0.60'
 set service mdns repeater allow-service '_hap._tcp.local'
 set service mdns repeater allow-service '_hap._udp.local'
@@ -51,12 +51,12 @@ set service mdns repeater allow-service '_meshcop._udp.local'
 set service mdns repeater allow-service '_musc._tcp.local'
 
 # set service router-advert interface bond0.20 default-preference 'high'
-# set service router-advert interface bond0.40 default-preference 'high'
+# set service router-advert interface br40 default-preference 'high'
 
 set service router-advert interface bond0.20 prefix ::/64
 # ULA
 set service router-advert interface bond0.20 prefix fd74:f571:d3bd:20::/64
 set service router-advert interface bond0.20 route fd74:f571:d3bd::/48
 
-set service router-advert interface bond0.40 prefix fd74:f571:d3bd:40::/64
-set service router-advert interface bond0.40 route fd74:f571:d3bd::/48
+set service router-advert interface br40 prefix fd74:f571:d3bd:40::/64
+set service router-advert interface br40 route fd74:f571:d3bd::/48

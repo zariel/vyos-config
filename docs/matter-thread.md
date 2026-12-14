@@ -7,7 +7,10 @@ allocated in NetBox and configured by Multus in the holywoo repository.
 These attachments are IPv6-only and outside the ULA /56 reserved for WAN
 NPT. Their MTU is 1500; Kubernetes node bonds retain MTU 9000.
 
-`config-parts/matter-networks.sh` owns the interfaces, zones, Matter UDP
+The [access VXLAN bridges](access-vxlan.md) extend these physical VLANs to the
+cluster over its routed transit.
+
+`config-parts/matter-networks.sh` owns the bridge addresses, zones, Matter UDP
 policies, mDNS extension and restricted RIO input. Matter discovery can
 advertise dynamic UDP ports, including the controller's listening port;
 the firewall scopes access by endpoint and prefix. Trusted commissioning
@@ -16,7 +19,7 @@ HTTP/WebSocket services, retaining its other network attachments.
 
 OTBR retains MAC `0a:92:17:bd:44:6e` and link-local address
 `fe80::892:17ff:febd:446e`. VyOS learns only /64 RIOs from that identity on
-VLAN 1100. PIO, default-router and advertised MTU learning are disabled.
+`br1100`. PIO, default-router and advertised MTU learning are disabled.
 The Thread OMR remains `fd42:dfb5:24e4:1::/64`; there is no static IoT next
 hop. IoT RA input is explicitly dropped, independently of VyOS restoring
 its forwarding-mode `accept_ra` default during interface reconfiguration.
@@ -24,7 +27,7 @@ its forwarding-mode `accept_ra` default during interface reconfiguration.
 These per-interface RA settings are applied by `scripts/interface-sysctls.sh`,
 from the postconfig boot hook and the `97-interface-sysctls` commit hook,
 rather than through `system sysctl`. VyOS validates sysctl keys against the
-running kernel, and the VLANs do not exist yet when the boot configuration is
+running kernel, and the bridges do not exist yet when the boot configuration is
 validated, so on 2026-11-22 the per-interface keys made the whole
 `system sysctl` node, including the TCP tuning, fail to load at boot.
 

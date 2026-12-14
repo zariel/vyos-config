@@ -103,10 +103,10 @@ set protocols pim interface bond0.20 passive
 set protocols pim interface bond0.20 igmp version 2
 set protocols pim interface bond0.20 igmp query-interval 125
 set protocols pim interface bond0.20 igmp query-max-response-time 10
-set protocols pim interface bond0.40 passive
-set protocols pim interface bond0.40 igmp version 2
-set protocols pim interface bond0.40 igmp query-interval 125
-set protocols pim interface bond0.40 igmp query-max-response-time 10
+set protocols pim interface br40 passive
+set protocols pim interface br40 igmp version 2
+set protocols pim interface br40 igmp query-interval 125
+set protocols pim interface br40 igmp query-max-response-time 10
 set protocols pim interface bond0.60 passive
 set protocols pim interface bond0.60 igmp version 2
 set protocols pim interface bond0.60 igmp query-interval 125
@@ -117,9 +117,9 @@ set protocols pim6 interface bond0.20 mld version 2
 set protocols pim6 interface bond0.20 mld interval 125
 # bug in vyos 1.4 cant set this
 # set protocols pim6 interface bond0.20 mld max-response-time 10000
-set protocols pim6 interface bond0.40 mld version 2
-set protocols pim6 interface bond0.40 mld interval 125
-# set protocols pim6 interface bond0.40 mld max-response-time 10000
+set protocols pim6 interface br40 mld version 2
+set protocols pim6 interface br40 mld interval 125
+# set protocols pim6 interface br40 mld max-response-time 10000
 
 # OTBR advertises its OMR route on VLAN 1100. Restricted RIO learning is
 # configured in matter-networks.sh; do not pin a static route to the old IoT IP.

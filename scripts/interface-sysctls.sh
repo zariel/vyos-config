@@ -1,11 +1,11 @@
 #!/bin/sh
 set -eu
 
-# Per-interface IPv6 RA settings for the IoT and Matter controller VLANs.
+# Per-interface IPv6 RA settings for the IoT and Thread infrastructure bridges.
 # VyOS's `system sysctl` validates keys against the running kernel, and the
-# VLANs do not exist when the boot configuration is validated, so these keys
+# bridges do not exist when the boot configuration is validated, so these keys
 # would make the whole node fail to load. This runs from the postconfig boot
-# script and as a commit post-hook, so a commit that recreates a VLAN restores
+# script and as a commit post-hook, so a commit that recreates a bridge restores
 # them. A missing interface is skipped.
 
 set_iface() {
@@ -19,11 +19,11 @@ set_iface() {
 }
 
 # IoT: never learn router advertisements.
-set_iface bond0.40 accept_ra=0
+set_iface br40 accept_ra=0
 
-# Matter controllers: learn only OTBR's /64 route information options, without
+# Thread infrastructure: learn only OTBR's /64 route information options, without
 # addresses, a default router or MTU, and ignore redirects.
-set_iface bond0.1100 \
+set_iface br1100 \
   accept_ra_defrtr=0 \
   accept_ra_pinfo=0 \
   accept_ra_mtu=0 \

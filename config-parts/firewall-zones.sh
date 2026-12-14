@@ -6,7 +6,7 @@ set firewall zone servers interface 'bond0.10'
 set firewall zone trusted interface 'bond0.20'
 set firewall zone trusted interface 'wg01'
 set firewall zone guest interface 'bond0.30'
-set firewall zone iot interface 'bond0.40'
+set firewall zone iot interface 'br40'
 set firewall zone roon interface 'bond0.60'
 set firewall zone containers interface 'pod-containers'
 set firewall zone local local-zone

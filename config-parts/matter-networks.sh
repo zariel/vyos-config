@@ -1,17 +1,17 @@
 #!/bin/vbash
 
 # IPv6-only OTBR infrastructure and Matter controller networks.
-set interfaces bonding bond0 vif 1100 description 'THREAD-INFRA'
-set interfaces bonding bond0 vif 1100 address 'fd74:f571:d3bd:1060::1/64'
-set interfaces bonding bond0 vif 1100 mtu '1500'
-set interfaces bonding bond0 vif 1100 ipv6 adjust-mss 'clamp-mss-to-pmtu'
-set interfaces bonding bond0 vif 1101 description 'MATTER-CONTROLLERS'
-set interfaces bonding bond0 vif 1101 address 'fd74:f571:d3bd:1061::1/64'
-set interfaces bonding bond0 vif 1101 mtu '1500'
-set interfaces bonding bond0 vif 1101 ipv6 adjust-mss 'clamp-mss-to-pmtu'
+set interfaces bridge br1100 description 'THREAD-INFRA'
+set interfaces bridge br1100 address 'fd74:f571:d3bd:1060::1/64'
+set interfaces bridge br1100 mtu '1500'
+set interfaces bridge br1100 ipv6 adjust-mss 'clamp-mss-to-pmtu'
+set interfaces bridge br1101 description 'MATTER-CONTROLLERS'
+set interfaces bridge br1101 address 'fd74:f571:d3bd:1061::1/64'
+set interfaces bridge br1101 mtu '1500'
+set interfaces bridge br1101 ipv6 adjust-mss 'clamp-mss-to-pmtu'
 
-set firewall zone thread interface 'bond0.1100'
-set firewall zone matter interface 'bond0.1101'
+set firewall zone thread interface 'br1100'
+set firewall zone matter interface 'br1101'
 
 # Add only the policies involving the new zones; preserve existing zone policy.
 for matter_zone in thread matter; do
@@ -61,20 +61,20 @@ done
 
 # Tell OTBR which local networks are reachable through VyOS. Controllers
 # keep their static addressing and default route on VLAN 1101.
-set service router-advert interface bond0.1100 prefix 'fd74:f571:d3bd:1060::/64'
-set service router-advert interface bond0.1100 route 'fd74:f571:d3bd:1061::/64'
-set service router-advert interface bond0.1100 route 'fd74:f571:d3bd:20::/64'
+set service router-advert interface br1100 prefix 'fd74:f571:d3bd:1060::/64'
+set service router-advert interface br1100 route 'fd74:f571:d3bd:1061::/64'
+set service router-advert interface br1100 route 'fd74:f571:d3bd:20::/64'
 
 # MLD queries keep the ICX's passive IPv6 snooping memberships refreshed.
-set protocols pim6 interface bond0.1100 mld version '2'
-set protocols pim6 interface bond0.1100 mld interval '125'
-set protocols pim6 interface bond0.1101 mld version '2'
-set protocols pim6 interface bond0.1101 mld interval '125'
+set protocols pim6 interface br1100 mld version '2'
+set protocols pim6 interface br1100 mld interval '125'
+set protocols pim6 interface br1101 mld version '2'
+set protocols pim6 interface br1101 mld interval '125'
 
 # Never learn RAs on IoT. The controller network also uses forwarding mode
 # without IPv6 autoconf, so its RAs are ignored.
-# scripts/interface-sysctls.sh sets accept_ra=0 on bond0.40 at boot and after
-# each commit, for the reason given at bond0.1100 below.
+# scripts/interface-sysctls.sh sets accept_ra=0 on br40 at boot and after
+# each commit, for the reason given at br1100 below.
 
 # Interface reconfiguration can restore VyOS's forwarding-mode RA default.
 # Enforce the IoT RA boundary in the input policy as well, while retaining ND.
@@ -83,13 +83,13 @@ set firewall ipv6 name iot-local rule 10 description 'Ignore router advertisemen
 set firewall ipv6 name iot-local rule 10 protocol 'icmpv6'
 set firewall ipv6 name iot-local rule 10 icmpv6 type-name 'nd-router-advert'
 
-# Use the interface primitive to retain accept_ra=2 across bond reconfiguration.
+# Use the interface primitive to retain accept_ra=2 across bridge reconfiguration.
 # Suppress PIO/SLAAC, default-router and MTU learning; accept only /64 RIOs.
 # The source filter below identifies OTBR by its retained MAC/link-local address.
-set interfaces bonding bond0 vif 1100 ipv6 address autoconf
+set interfaces bridge br1100 ipv6 address autoconf
 # scripts/interface-sysctls.sh applies those limits at boot and after each
 # commit. VyOS validates `system sysctl` keys against the running kernel, and at
-# boot the VLANs do not exist yet, so per-interface keys there make the whole
+# boot the bridges do not exist yet, so per-interface keys there make the whole
 # `system sysctl` node fail to load.
 set firewall ipv6 name thread-local rule 5 action 'accept'
 set firewall ipv6 name thread-local rule 5 description 'Learn OMR RIOs only from OTBR'
@@ -149,8 +149,8 @@ set firewall ipv6 name trusted-matter rule 100 destination address 'fd74:f571:d3
 # Extend the existing service-filtered reflector without reflecting RAs or ND.
 # The boot-time validator patch permits mixed IPv4/IPv6-only interfaces.
 set service mdns repeater ip-version 'both'
-set service mdns repeater interface 'bond0.1100'
-set service mdns repeater interface 'bond0.1101'
+set service mdns repeater interface 'br1100'
+set service mdns repeater interface 'br1101'
 set service mdns repeater allow-service '_matterc._udp.local'
 set service mdns repeater allow-service '_matter._tcp.local'
 set service mdns repeater allow-service '_matterd._udp.local'
