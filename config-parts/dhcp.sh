@@ -77,10 +77,8 @@ set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 range 
 set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 range 0 stop '10.1.31.249'
 set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 subnet-parameters 'ddns-updates on;'
 set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 subnet-parameters 'ddns-domainname &quot;untrusted.dhcp.cbannister.casa.&quot;;'
-set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping dyson-fan-office ip-address '10.1.31.11'
-set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping dyson-fan-office mac-address 'c8:ff:77:e2:0f:98'
-set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping fridge ip-address '10.1.31.15'
-set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping fridge mac-address 'ac:f1:08:0d:d6:bd'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping aeg-aircon ip-address '10.1.31.10'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping aeg-aircon mac-address 'e8:16:56:1f:4e:22'
 
 set service dhcp-server shared-network-name AUTOMATION authoritative
 set service dhcp-server shared-network-name AUTOMATION ping-check
