@@ -51,6 +51,13 @@ set firewall ipv4 name iot-trusted rule 200 destination group address-group 'air
 set firewall ipv4 name iot-trusted rule 200 source group address-group 'airplay_targets'
 set firewall ipv4 name iot-trusted rule 200 protocol 'tcp_udp'
 
+set firewall ipv4 name iot-trusted rule 210 action 'accept'
+set firewall ipv4 name iot-trusted rule 210 description 'Unfolded Circle Anthem control'
+set firewall ipv4 name iot-trusted rule 210 protocol 'tcp'
+set firewall ipv4 name iot-trusted rule 210 source address '10.1.3.56'
+set firewall ipv4 name iot-trusted rule 210 destination address '10.1.2.53'
+set firewall ipv4 name iot-trusted rule 210 destination port '14999'
+
 # From IOT to TRANSIT
 set firewall ipv4 name iot-transit rule 10 action accept
 set firewall ipv4 name iot-transit rule 10 description 'Allow access to DNS'
@@ -65,9 +72,23 @@ set firewall ipv4 name iot-transit rule 70 destination group port-group 'k8s_ing
 set firewall ipv4 name iot-transit rule 70 protocol 'tcp'
 set firewall ipv4 name iot-transit rule 70 source group address-group 'k8s_ingress_clients'
 
+set firewall ipv4 name iot-transit rule 80 action 'accept'
+set firewall ipv4 name iot-transit rule 80 description 'Unfolded Circle Home Assistant ingress'
+set firewall ipv4 name iot-transit rule 80 protocol 'tcp'
+set firewall ipv4 name iot-transit rule 80 source address '10.1.3.56'
+set firewall ipv4 name iot-transit rule 80 destination address '10.45.0.10'
+set firewall ipv4 name iot-transit rule 80 destination port '443'
+
 set firewall ipv4 name iot-transit rule 100 action 'accept'
 set firewall ipv4 name iot-transit rule 100 description 'Rule: accept_plex_clients_to_plex'
 set firewall ipv4 name iot-transit rule 100 destination group address-group 'k8s_plex'
 set firewall ipv4 name iot-transit rule 100 destination port '32400'
 set firewall ipv4 name iot-transit rule 100 protocol tcp
 set firewall ipv4 name iot-transit rule 100 source group address-group 'plex_clients'
+
+set firewall ipv4 name iot-roon rule 110 action 'accept'
+set firewall ipv4 name iot-roon rule 110 description 'Unfolded Circle Roon Core API'
+set firewall ipv4 name iot-roon rule 110 protocol 'tcp'
+set firewall ipv4 name iot-roon rule 110 source address '10.1.3.56'
+set firewall ipv4 name iot-roon rule 110 destination address '10.1.4.10'
+set firewall ipv4 name iot-roon rule 110 destination port '9330'

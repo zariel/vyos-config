@@ -50,6 +50,14 @@ set container name roon-discovery volume startup source '/config/scripts/start-r
 set container name roon-discovery volume startup destination '/usr/local/bin/start-roon-discovery'
 set container name roon-discovery volume startup mode 'ro'
 
+# A separate pair keeps AV discovery off the Trusted interface.
+set container name av-roon-discovery description 'Roon discovery between AV and ROON'
+set container name av-roon-discovery image 'docker.io/synfinatic/udp-proxy-2020@sha256:71fb9b54f5a019d40e256490d50c5d25b120965f1332ec97d16a36ff30cda52c'
+set container name av-roon-discovery allow-host-networks
+set container name av-roon-discovery cap-add 'net-raw'
+set container name av-roon-discovery restart 'always'
+set container name av-roon-discovery entrypoint '/usr/local/bin/udp-proxy-2020 --interface br40,bond0.60 --port 9003'
+
 # Writable BIND primary for DHCP DDNS. The DNS VMs replicate its zones, and the
 # NixOS gateway takes over this address, TSIG key and zone set at cutover.
 set container name dhcp-dns description 'DHCP DDNS primary'

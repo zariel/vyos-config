@@ -104,13 +104,6 @@ set firewall ipv4 name transit-trusted rule 120 destination address 10.1.2.53
 set firewall ipv4 name transit-trusted rule 120 destination port 14999
 set firewall ipv4 name transit-trusted rule 120 protocol tcp
 
-set firewall ipv4 name transit-trusted rule 140 action accept
-set firewall ipv4 name transit-trusted rule 140 description 'Allow pods to Unfolded Circle remote API'
-set firewall ipv4 name transit-trusted rule 140 source group network-group POD_NETS
-set firewall ipv4 name transit-trusted rule 140 destination address 10.1.2.56
-set firewall ipv4 name transit-trusted rule 140 destination port 80
-set firewall ipv4 name transit-trusted rule 140 protocol tcp
-
 set firewall ipv4 name transit-trusted rule 150 action accept
 set firewall ipv4 name transit-trusted rule 150 description 'Allow pods to Brother printer SNMP'
 set firewall ipv4 name transit-trusted rule 150 source group network-group POD_NETS
@@ -140,6 +133,13 @@ set firewall ipv4 name transit-iot rule 120 source group network-group POD_NETS
 set firewall ipv4 name transit-iot rule 120 destination address 10.1.3.54
 set firewall ipv4 name transit-iot rule 120 destination port 8080,9090
 set firewall ipv4 name transit-iot rule 120 protocol tcp
+
+set firewall ipv4 name transit-iot rule 140 action accept
+set firewall ipv4 name transit-iot rule 140 description 'Allow pods to Unfolded Circle remote API'
+set firewall ipv4 name transit-iot rule 140 source group network-group POD_NETS
+set firewall ipv4 name transit-iot rule 140 destination address 10.1.3.56
+set firewall ipv4 name transit-iot rule 140 destination port 80
+set firewall ipv4 name transit-iot rule 140 protocol tcp
 
 # From TRANSIT to SERVERS
 set firewall ipv4 name transit-servers default-action drop

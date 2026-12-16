@@ -55,6 +55,10 @@ set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parame
 
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player ip-address '10.1.3.12'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player mac-address 'b4:6c:47:de:91:b9'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-dock ip-address '10.1.3.55'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-dock mac-address '80:b5:4e:8f:29:03'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-remote ip-address '10.1.3.56'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-remote mac-address '34:90:ea:c9:0d:6e'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping coreelec ip-address '10.1.3.54'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping coreelec mac-address '90:0e:b3:fd:a1:46'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv ip-address '10.1.3.14'
@@ -248,10 +252,6 @@ set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-ma
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping mrx740 mac-address '50:1e:2d:3e:39:48'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping bc250-lounge ip-address '10.1.2.57'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping bc250-lounge mac-address 'a8:a1:59:b2:81:90'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping ufc-dock ip-address '10.1.2.55'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping ufc-dock mac-address '80:b5:4e:8f:29:03'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping ufc-remote ip-address '10.1.2.56'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping ufc-remote mac-address '34:90:ea:c9:0d:6e'
 
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping office-printer ip-address '10.1.2.70'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping office-printer mac-address '94:dd:f8:6c:f5:6a'
