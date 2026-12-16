@@ -7,6 +7,12 @@ set firewall ipv4 name servers-guest default-log
 # From SERVERS to IOT
 set firewall ipv4 name servers-iot default-action 'drop'
 set firewall ipv4 name servers-iot default-log
+set firewall ipv4 name servers-iot rule 100 action 'accept'
+set firewall ipv4 name servers-iot rule 100 description 'Rule: accept_node_exporter_from_k8s_pods'
+set firewall ipv4 name servers-iot rule 100 destination port '9100'
+set firewall ipv4 name servers-iot rule 100 destination address '10.1.3.54'
+set firewall ipv4 name servers-iot rule 100 protocol 'tcp'
+set firewall ipv4 name servers-iot rule 100 source group network-group 'k8s_pods'
 
 # From SERVERS to LAN
 set firewall ipv4 name servers-lan default-action 'drop'
@@ -74,12 +80,6 @@ set firewall ipv4 name servers-containers rule 101 source group address-group 'k
 # From SERVERS to TRUSTED
 set firewall ipv4 name servers-trusted default-action 'drop'
 set firewall ipv4 name servers-trusted default-log
-set firewall ipv4 name servers-trusted rule 100 action 'accept'
-set firewall ipv4 name servers-trusted rule 100 description 'Rule: accept_node_exporter_from_k8s_pods'
-set firewall ipv4 name servers-trusted rule 100 destination port '9100'
-set firewall ipv4 name servers-trusted rule 100 destination address '10.1.2.54'
-set firewall ipv4 name servers-trusted rule 100 protocol 'tcp'
-set firewall ipv4 name servers-trusted rule 100 source group network-group 'k8s_pods'
 set firewall ipv4 name servers-trusted rule 101 action 'accept'
 set firewall ipv4 name servers-trusted rule 101 description 'Rule: accept_node_exporter_from_k8s_nodes'
 set firewall ipv4 name servers-trusted rule 101 destination port '9100'

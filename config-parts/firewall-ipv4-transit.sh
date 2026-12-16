@@ -104,13 +104,6 @@ set firewall ipv4 name transit-trusted rule 120 destination address 10.1.2.53
 set firewall ipv4 name transit-trusted rule 120 destination port 14999
 set firewall ipv4 name transit-trusted rule 120 protocol tcp
 
-set firewall ipv4 name transit-trusted rule 130 action accept
-set firewall ipv4 name transit-trusted rule 130 description 'Allow pods to Kodi JSON-RPC'
-set firewall ipv4 name transit-trusted rule 130 source group network-group POD_NETS
-set firewall ipv4 name transit-trusted rule 130 destination address 10.1.2.54
-set firewall ipv4 name transit-trusted rule 130 destination port 8080,9090
-set firewall ipv4 name transit-trusted rule 130 protocol tcp
-
 set firewall ipv4 name transit-trusted rule 140 action accept
 set firewall ipv4 name transit-trusted rule 140 description 'Allow pods to Unfolded Circle remote API'
 set firewall ipv4 name transit-trusted rule 140 source group network-group POD_NETS
@@ -127,6 +120,12 @@ set firewall ipv4 name transit-trusted rule 150 protocol udp
 
 # From TRANSIT to IOT
 set firewall ipv4 name transit-iot default-action drop
+set firewall ipv4 name transit-iot rule 100 action accept
+set firewall ipv4 name transit-iot rule 100 description 'Allow pods to AM6B node exporter'
+set firewall ipv4 name transit-iot rule 100 source group network-group POD_NETS
+set firewall ipv4 name transit-iot rule 100 destination address 10.1.3.54
+set firewall ipv4 name transit-iot rule 100 destination port 9100
+set firewall ipv4 name transit-iot rule 100 protocol tcp
 
 # From TRANSIT to SERVERS
 set firewall ipv4 name transit-servers default-action drop

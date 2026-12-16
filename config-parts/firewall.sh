@@ -26,6 +26,7 @@ set firewall group network-group k8s_pods network '10.42.0.0/16'
 set firewall group network-group k8s_pods network '172.20.0.0/16'
 
 set firewall group address-group plex_clients address '10.1.3.16' # lounge-shield
+set firewall group address-group plex_clients address '10.1.3.54' # am6b
 
 # k8s things
 set firewall group address-group k8s_plex address '10.45.0.20'
@@ -35,6 +36,7 @@ set firewall group address-group k8s_ingress address '10.45.0.11'
 set firewall group port-group k8s_ingress port '443'
 
 set firewall group address-group k8s_ingress_clients address '10.1.3.16'
+set firewall group address-group k8s_ingress_clients address '10.1.3.54'
 
 # Apple devices
 set firewall group address-group airplay_targets address '10.1.3.14' # LGTV
@@ -47,7 +49,6 @@ set firewall group port-group apple_services_ports port '7000'
 set firewall group port-group apple_services_ports port '30000-65535'
 
 set firewall group address-group node_exporter_targets address '10.1.0.1' # gateway management
-set firewall group address-group node_exporter_targets address '10.1.2.54' # am6b
 set firewall group address-group node_exporter_targets address '10.1.2.57' # bc250
 set firewall group address-group node_exporter_targets address '10.1.2.15' # dev
 set firewall group address-group node_exporter_targets address '10.1.2.16' # gaming

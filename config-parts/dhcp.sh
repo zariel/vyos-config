@@ -55,8 +55,8 @@ set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parame
 
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player ip-address '10.1.3.12'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player mac-address 'b4:6c:47:de:91:b9'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping sky-stream ip-address '10.1.3.13'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping sky-stream mac-address '04:b8:6a:4a:e5:47'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping coreelec ip-address '10.1.3.54'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping coreelec mac-address '90:0e:b3:fd:a1:46'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv ip-address '10.1.3.14'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv mac-address '58:fd:b1:69:d2:1b'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-shield ip-address '10.1.3.16'
@@ -79,6 +79,8 @@ set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 subnet
 set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 subnet-parameters 'ddns-domainname &quot;untrusted.dhcp.cbannister.casa.&quot;;'
 set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping aeg-aircon ip-address '10.1.31.10'
 set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping aeg-aircon mac-address 'e8:16:56:1f:4e:22'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping sky-stream ip-address '10.1.31.13'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping sky-stream mac-address '04:b8:6a:4a:e5:47'
 
 set service dhcp-server shared-network-name AUTOMATION authoritative
 set service dhcp-server shared-network-name AUTOMATION ping-check
@@ -244,8 +246,6 @@ set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-ma
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping nvidia-shield mac-address '48:b0:2d:2b:14:03'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping mrx740 ip-address '10.1.2.53'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping mrx740 mac-address '50:1e:2d:3e:39:48'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping coreelec ip-address '10.1.2.54'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping coreelec mac-address '90:0e:b3:fd:a1:46'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping bc250-lounge ip-address '10.1.2.57'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping bc250-lounge mac-address 'a8:a1:59:b2:81:90'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping ufc-dock ip-address '10.1.2.55'
