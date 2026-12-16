@@ -56,7 +56,7 @@ set container name av-roon-discovery image 'docker.io/synfinatic/udp-proxy-2020@
 set container name av-roon-discovery allow-host-networks
 set container name av-roon-discovery cap-add 'net-raw'
 set container name av-roon-discovery restart 'always'
-set container name av-roon-discovery entrypoint '/usr/local/bin/udp-proxy-2020 --interface br40,bond0.60 --port 9003'
+set container name av-roon-discovery entrypoint '/usr/local/bin/udp-proxy-2020 --interface br40,bond0.60 --port 9003 --no-listen'
 
 # Writable BIND primary for DHCP DDNS. The DNS VMs replicate its zones, and the
 # NixOS gateway takes over this address, TSIG key and zone set at cutover.
