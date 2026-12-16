@@ -65,9 +65,6 @@ set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mappin
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping xbox-series-x mac-address '4c:3b:df:27:f4:00'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub ip-address '10.1.3.18'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub mac-address 'c8:db:26:10:c4:a7'
-# Keep the existing lease available until the wireless cutover.
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping levoit-purifier ip-address '10.1.3.19'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping levoit-purifier mac-address '04:83:08:1e:5b:98'
 
 set service dhcp-server shared-network-name UNTRUSTED authoritative
 set service dhcp-server shared-network-name UNTRUSTED ping-check
