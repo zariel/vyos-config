@@ -9,7 +9,7 @@ set -eu
 primary=10.5.0.53
 domain=dhcp.cbannister.casa
 replicas="10.254.53.0 10.254.53.2 10.254.53.4"
-networks="0.1.10 1.1.10 2.1.10 3.1.10 4.1.10 2.168.192"
+networks="0.1.10 1.1.10 2.1.10 3.1.10 4.1.10 31.1.10 50.1.10 2.168.192"
 data=/var/lib/bind
 
 list() {

@@ -7,15 +7,17 @@ set firewall zone trusted interface 'bond0.20'
 set firewall zone trusted interface 'wg01'
 set firewall zone guest interface 'bond0.30'
 set firewall zone iot interface 'br40'
+set firewall zone untrusted interface 'bond0.31'
+set firewall zone automation interface 'bond0.50'
 set firewall zone roon interface 'bond0.60'
 set firewall zone containers interface 'pod-containers'
 set firewall zone local local-zone
 set firewall zone transit interface 'bond0.3001'
 set firewall zone transit interface 'bond0.3099'
 
-for to in guest iot lan local roon servers containers trusted transit wan; do
+for to in automation untrusted guest iot lan local roon servers containers trusted transit wan; do
     set firewall zone $to default-action 'drop'
-    for from in guest iot lan local roon servers containers trusted transit wan; do
+    for from in automation untrusted guest iot lan local roon servers containers trusted transit wan; do
         if [ "$from" == "$to" ]; then
             continue
         fi

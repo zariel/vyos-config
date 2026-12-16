@@ -65,6 +65,20 @@ set interfaces bridge br40 description 'IOT'
 set interfaces bridge br40 mtu 1500
 set interfaces bridge br40 ip adjust-mss 'clamp-mss-to-pmtu'
 
+set interfaces bonding bond0 vif 31 address '10.1.31.1/24'
+set interfaces bonding bond0 vif 31 description 'UNTRUSTED'
+set interfaces bonding bond0 vif 31 mtu 1500
+set interfaces bonding bond0 vif 31 ip adjust-mss 'clamp-mss-to-pmtu'
+set interfaces bonding bond0 vif 31 ipv6 disable-forwarding
+set interfaces bonding bond0 vif 31 ipv6 address no-default-link-local
+
+set interfaces bonding bond0 vif 50 address '10.1.50.1/24'
+set interfaces bonding bond0 vif 50 description 'AUTOMATION'
+set interfaces bonding bond0 vif 50 mtu 1500
+set interfaces bonding bond0 vif 50 ip adjust-mss 'clamp-mss-to-pmtu'
+set interfaces bonding bond0 vif 50 ipv6 disable-forwarding
+set interfaces bonding bond0 vif 50 ipv6 address no-default-link-local
+
 set interfaces bonding bond0 vif 60 address '10.1.4.1/24'
 set interfaces bonding bond0 vif 60 description 'ROON'
 set interfaces bonding bond0 vif 60 mtu 1500

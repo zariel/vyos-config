@@ -18,7 +18,7 @@ set service dhcp-server global-parameters 'ddns-updates off;'
 set service dhcp-server global-parameters 'ignore client-updates;'
 set service dhcp-server global-parameters 'update-static-leases on;'
 set service dhcp-server global-parameters 'include &quot;/config/containers/dhcp-dns/kea-ddns.key&quot;;'
-for ddns_zone in dhcp.cbannister.casa 0.1.10.in-addr.arpa 1.1.10.in-addr.arpa 2.1.10.in-addr.arpa 3.1.10.in-addr.arpa 4.1.10.in-addr.arpa 2.168.192.in-addr.arpa; do
+for ddns_zone in dhcp.cbannister.casa 0.1.10.in-addr.arpa 1.1.10.in-addr.arpa 2.1.10.in-addr.arpa 3.1.10.in-addr.arpa 4.1.10.in-addr.arpa 31.1.10.in-addr.arpa 50.1.10.in-addr.arpa 2.168.192.in-addr.arpa; do
     set service dhcp-server global-parameters "zone ${ddns_zone}. { primary 10.5.0.53; key kea-ddns; }"
 done
 unset ddns_zone
@@ -53,22 +53,51 @@ set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 range 0 stop 
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parameters 'ddns-updates on;'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parameters 'ddns-domainname &quot;iot.dhcp.cbannister.casa.&quot;;'
 
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping dyson-fan-office ip-address '10.1.3.11'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping dyson-fan-office mac-address 'c8:ff:77:e2:0f:98'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player ip-address '10.1.3.12'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player mac-address 'b4:6c:47:de:91:b9'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping sky-stream ip-address '10.1.3.13'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping sky-stream mac-address '04:b8:6a:4a:e5:47'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv ip-address '10.1.3.14'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv mac-address '58:fd:b1:69:d2:1b'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping fridge ip-address '10.1.3.15'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping fridge mac-address 'ac:f1:08:0d:d6:bd'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-shield ip-address '10.1.3.16'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-shield mac-address '48:b0:2d:2b:14:03'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping xbox-series-x ip-address '10.1.3.17'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping xbox-series-x mac-address '4c:3b:df:27:f4:00'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub ip-address '10.1.3.18'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub mac-address 'c8:db:26:10:c4:a7'
+# Keep the existing lease available until the wireless cutover.
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping levoit-purifier ip-address '10.1.3.19'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping levoit-purifier mac-address '04:83:08:1e:5b:98'
+
+set service dhcp-server shared-network-name UNTRUSTED authoritative
+set service dhcp-server shared-network-name UNTRUSTED ping-check
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 default-router '10.1.31.1'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 domain-name 'cbannister.casa'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 lease '28800'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 name-server '10.254.253.53'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 ntp-server '10.5.0.10'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 range 0 start '10.1.31.200'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 range 0 stop '10.1.31.249'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 subnet-parameters 'ddns-domainname &quot;untrusted.dhcp.cbannister.casa.&quot;;'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping dyson-fan-office ip-address '10.1.31.11'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping dyson-fan-office mac-address 'c8:ff:77:e2:0f:98'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping fridge ip-address '10.1.31.15'
+set service dhcp-server shared-network-name UNTRUSTED subnet 10.1.31.0/24 static-mapping fridge mac-address 'ac:f1:08:0d:d6:bd'
+
+set service dhcp-server shared-network-name AUTOMATION authoritative
+set service dhcp-server shared-network-name AUTOMATION ping-check
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 default-router '10.1.50.1'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 domain-name 'cbannister.casa'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 lease '28800'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 name-server '10.254.253.53'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 ntp-server '10.5.0.10'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 range 0 start '10.1.50.200'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 range 0 stop '10.1.50.249'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 subnet-parameters 'ddns-domainname &quot;automation.dhcp.cbannister.casa.&quot;;'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 static-mapping levoit-purifier ip-address '10.1.50.19'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 static-mapping levoit-purifier mac-address '04:83:08:1e:5b:98'
 
 # ROON
 set service dhcp-server shared-network-name ROON authoritative
@@ -231,4 +260,3 @@ set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-ma
 
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping office-printer ip-address '10.1.2.70'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping office-printer mac-address '94:dd:f8:6c:f5:6a'
-

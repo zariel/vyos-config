@@ -12,12 +12,5 @@ set firewall ipv6 name iot-local rule 110 destination port 'mdns'
 set firewall ipv6 name iot-local rule 110 destination address 'ff02::fb'
 set firewall ipv6 name iot-local rule 110 protocol 'udp'
 
-# From IOT to CONTAINERS
-set firewall ipv6 name iot-containers default-action 'accept'
-set firewall ipv6 name iot-containers rule 40 action 'accept'
-set firewall ipv6 name iot-containers rule 40 description 'Rule: accept_dns'
-set firewall ipv6 name iot-containers rule 40 destination port 'domain,domain-s'
-set firewall ipv6 name iot-containers rule 40 protocol 'tcp_udp'
-
 # From IOT to TRANSIT
 set firewall ipv6 name iot-transit default-action 'drop'
