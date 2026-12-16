@@ -127,6 +127,20 @@ set firewall ipv4 name transit-iot rule 100 destination address 10.1.3.54
 set firewall ipv4 name transit-iot rule 100 destination port 9100
 set firewall ipv4 name transit-iot rule 100 protocol tcp
 
+set firewall ipv4 name transit-iot rule 110 action accept
+set firewall ipv4 name transit-iot rule 110 description 'Android TV Remote on Shield'
+set firewall ipv4 name transit-iot rule 110 source group network-group POD_NETS
+set firewall ipv4 name transit-iot rule 110 destination address 10.1.3.16
+set firewall ipv4 name transit-iot rule 110 destination port 6466,6467
+set firewall ipv4 name transit-iot rule 110 protocol tcp
+
+set firewall ipv4 name transit-iot rule 120 action accept
+set firewall ipv4 name transit-iot rule 120 description 'Kodi JSON-RPC on AM6B'
+set firewall ipv4 name transit-iot rule 120 source group network-group POD_NETS
+set firewall ipv4 name transit-iot rule 120 destination address 10.1.3.54
+set firewall ipv4 name transit-iot rule 120 destination port 8080,9090
+set firewall ipv4 name transit-iot rule 120 protocol tcp
+
 # From TRANSIT to SERVERS
 set firewall ipv4 name transit-servers default-action drop
 set firewall ipv4 name transit-servers rule 100 action accept
