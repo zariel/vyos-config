@@ -65,8 +65,8 @@ set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mappin
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv mac-address '58:fd:b1:69:d2:1b'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-shield ip-address '10.1.3.16'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-shield mac-address '48:b0:2d:2b:14:03'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping xbox-series-x ip-address '10.1.3.17'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping xbox-series-x mac-address '4c:3b:df:27:f4:00'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping mrx740 ip-address '10.1.3.53'
+set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping mrx740 mac-address '50:1e:2d:3e:39:48'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub ip-address '10.1.3.18'
 set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub mac-address 'c8:db:26:10:c4:a7'
 
@@ -248,8 +248,6 @@ set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-ma
 
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping nvidia-shield ip-address '10.1.2.50'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping nvidia-shield mac-address '48:b0:2d:2b:14:03'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping mrx740 ip-address '10.1.2.53'
-set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping mrx740 mac-address '50:1e:2d:3e:39:48'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping bc250-lounge ip-address '10.1.2.57'
 set service dhcp-server shared-network-name TRUSTED subnet 10.1.2.0/24 static-mapping bc250-lounge mac-address 'a8:a1:59:b2:81:90'
 

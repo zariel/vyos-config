@@ -51,13 +51,6 @@ set firewall ipv4 name iot-trusted rule 200 destination group address-group 'air
 set firewall ipv4 name iot-trusted rule 200 source group address-group 'airplay_targets'
 set firewall ipv4 name iot-trusted rule 200 protocol 'tcp_udp'
 
-set firewall ipv4 name iot-trusted rule 210 action 'accept'
-set firewall ipv4 name iot-trusted rule 210 description 'Unfolded Circle Anthem control'
-set firewall ipv4 name iot-trusted rule 210 protocol 'tcp'
-set firewall ipv4 name iot-trusted rule 210 source address '10.1.3.56'
-set firewall ipv4 name iot-trusted rule 210 destination address '10.1.2.53'
-set firewall ipv4 name iot-trusted rule 210 destination port '14999'
-
 # From IOT to TRANSIT
 set firewall ipv4 name iot-transit rule 10 action accept
 set firewall ipv4 name iot-transit rule 10 description 'Allow access to DNS'
