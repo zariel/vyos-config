@@ -3,9 +3,9 @@
 # From GUEST to WAN
 set firewall ipv4 name guest-wan default-action 'accept'
 
-# From GUEST to IOT
-set firewall ipv4 name guest-iot default-action 'drop'
-set firewall ipv4 name guest-iot default-log
+# From GUEST to AV
+set firewall ipv4 name guest-av default-action 'drop'
+set firewall ipv4 name guest-av default-log
 
 # From GUEST to LAN
 set firewall ipv4 name guest-lan default-action 'drop'

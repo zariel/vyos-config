@@ -6,7 +6,7 @@ set firewall zone servers interface 'bond0.10'
 set firewall zone trusted interface 'bond0.20'
 set firewall zone trusted interface 'wg01'
 set firewall zone guest interface 'bond0.30'
-set firewall zone iot interface 'br40'
+set firewall zone av interface 'br40'
 set firewall zone untrusted interface 'bond0.31'
 set firewall zone automation interface 'bond0.50'
 set firewall zone roon interface 'bond0.60'
@@ -15,9 +15,9 @@ set firewall zone local local-zone
 set firewall zone transit interface 'bond0.3001'
 set firewall zone transit interface 'bond0.3099'
 
-for to in automation untrusted guest iot lan local roon servers containers trusted transit wan; do
+for to in automation untrusted guest av lan local roon servers containers trusted transit wan; do
     set firewall zone $to default-action 'drop'
-    for from in automation untrusted guest iot lan local roon servers containers trusted transit wan; do
+    for from in automation untrusted guest av lan local roon servers containers trusted transit wan; do
         if [ "$from" == "$to" ]; then
             continue
         fi
@@ -59,8 +59,8 @@ for to in automation untrusted guest iot lan local roon servers containers trust
   done
 done
 
-for to in guest iot lan local servers containers trusted transit; do
-    for from in guest iot lan local servers containers trusted transit; do
+for to in guest av lan local servers containers trusted transit; do
+    for from in guest av lan local servers containers trusted transit; do
         if [ "$from" == "$to" ]; then
             continue
         fi
@@ -70,7 +70,7 @@ for to in guest iot lan local servers containers trusted transit; do
     done
 done
 
-for to in guest iot lan local servers containers trusted transit; do
+for to in guest av lan local servers containers trusted transit; do
     # ICMPv6: Destination Unreachable
     set firewall ipv6 name wan-$to rule 20 action 'accept'
     set firewall ipv6 name wan-$to rule 20 protocol 'icmpv6'

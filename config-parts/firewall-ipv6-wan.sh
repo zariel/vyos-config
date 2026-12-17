@@ -34,14 +34,14 @@ set firewall ipv6 name wan-local rule 30 destination port '546'
 set firewall ipv6 name wan-local rule 30 protocol 'udp'
 set firewall ipv6 name wan-local rule 30 source port '547'
 
-# WAN to IOT
-set firewall ipv6 name wan-iot rule 100 description 'Rule: allow_xbox_live'
-set firewall ipv6 name wan-iot rule 100 destination port 3074
-set firewall ipv6 name wan-iot rule 100 destination address-mask ::5679:68e4:9fe0:46e4
-set firewall ipv6 name wan-iot rule 100 protocol 'tcp_udp'
-set firewall ipv6 name wan-iot rule 100 action 'accept'
-set firewall ipv6 name wan-iot rule 101 description 'Rule: allow_xbox_live_udp'
-set firewall ipv6 name wan-iot rule 101 destination port 88,500,3544,4500
-set firewall ipv6 name wan-iot rule 101 destination address-mask ::5679:68e4:9fe0:46e4
-set firewall ipv6 name wan-iot rule 101 protocol 'udp'
-set firewall ipv6 name wan-iot rule 101 action 'accept'
+# WAN to AV
+set firewall ipv6 name wan-av rule 100 description 'Rule: allow_xbox_live'
+set firewall ipv6 name wan-av rule 100 destination port 3074
+set firewall ipv6 name wan-av rule 100 destination address-mask ::5679:68e4:9fe0:46e4
+set firewall ipv6 name wan-av rule 100 protocol 'tcp_udp'
+set firewall ipv6 name wan-av rule 100 action 'accept'
+set firewall ipv6 name wan-av rule 101 description 'Rule: allow_xbox_live_udp'
+set firewall ipv6 name wan-av rule 101 destination port 88,500,3544,4500
+set firewall ipv6 name wan-av rule 101 destination address-mask ::5679:68e4:9fe0:46e4
+set firewall ipv6 name wan-av rule 101 protocol 'udp'
+set firewall ipv6 name wan-av rule 101 action 'accept'

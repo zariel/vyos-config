@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-# Per-interface IPv6 RA settings for the IoT and Thread infrastructure bridges.
+# Per-interface IPv6 RA settings for the AV and Thread infrastructure bridges.
 # VyOS's `system sysctl` validates keys against the running kernel, and the
 # bridges do not exist when the boot configuration is validated, so these keys
 # would make the whole node fail to load. This runs from the postconfig boot
@@ -18,7 +18,7 @@ set_iface() {
   done
 }
 
-# IoT: never learn router advertisements.
+# AV: never learn router advertisements.
 set_iface br40 accept_ra=0
 
 # Thread infrastructure: learn only OTBR's /64 route information options, without

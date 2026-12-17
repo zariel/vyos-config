@@ -20,8 +20,8 @@ HTTP/WebSocket services, retaining its other network attachments.
 OTBR retains MAC `0a:92:17:bd:44:6e` and link-local address
 `fe80::892:17ff:febd:446e`. VyOS learns only /64 RIOs from that identity on
 `br1100`. PIO, default-router and advertised MTU learning are disabled.
-The Thread OMR remains `fd42:dfb5:24e4:1::/64`; there is no static IoT next
-hop. IoT RA input is explicitly dropped, independently of VyOS restoring
+The Thread OMR remains `fd42:dfb5:24e4:1::/64`; there is no static AV next
+hop. AV RA input is explicitly dropped, independently of VyOS restoring
 its forwarding-mode `accept_ra` default during interface reconfiguration.
 
 These per-interface RA settings are applied by `scripts/interface-sysctls.sh`,

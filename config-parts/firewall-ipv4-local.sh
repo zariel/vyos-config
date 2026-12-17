@@ -2,7 +2,7 @@
 
 # DHCP replies can be unicast or broadcast and do not always match the
 # client's conntrack entry. Permit only server-to-client UDP on served LANs.
-for dhcp_zone in guest iot lan servers trusted; do
+for dhcp_zone in guest av lan servers trusted; do
     set firewall ipv4 name local-$dhcp_zone rule 50 action 'accept'
     set firewall ipv4 name local-$dhcp_zone rule 50 description 'DHCP server replies'
     set firewall ipv4 name local-$dhcp_zone rule 50 protocol 'udp'
@@ -15,17 +15,17 @@ unset dhcp_zone
 set firewall ipv4 name local-guest default-action 'drop'
 set firewall ipv4 name local-guest default-log
 
-# From LOCAL to IOT
-set firewall ipv4 name local-iot default-action 'drop'
-set firewall ipv4 name local-iot default-log
-set firewall ipv4 name local-iot rule 100 action accept
-set firewall ipv4 name local-iot rule 100 description 'Rule: accept_igmp'
-set firewall ipv4 name local-iot rule 100 protocol 2
-set firewall ipv4 name local-iot rule 110 action 'accept'
-set firewall ipv4 name local-iot rule 110 description 'Rule: accept_mdns'
-set firewall ipv4 name local-iot rule 110 destination port 'mdns'
-set firewall ipv4 name local-iot rule 110 destination address '224.0.0.251'
-set firewall ipv4 name local-iot rule 110 protocol 'udp'
+# From LOCAL to AV
+set firewall ipv4 name local-av default-action 'drop'
+set firewall ipv4 name local-av default-log
+set firewall ipv4 name local-av rule 100 action accept
+set firewall ipv4 name local-av rule 100 description 'Rule: accept_igmp'
+set firewall ipv4 name local-av rule 100 protocol 2
+set firewall ipv4 name local-av rule 110 action 'accept'
+set firewall ipv4 name local-av rule 110 description 'Rule: accept_mdns'
+set firewall ipv4 name local-av rule 110 destination port 'mdns'
+set firewall ipv4 name local-av rule 110 destination address '224.0.0.251'
+set firewall ipv4 name local-av rule 110 protocol 'udp'
 # Avahi reflects legacy queries using an ephemeral source port.
 
 # From LOCAL to LAN

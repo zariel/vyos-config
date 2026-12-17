@@ -4,8 +4,8 @@
 set firewall ipv4 name trusted-guest default-action 'drop'
 set firewall ipv4 name trusted-guest default-log
 
-# From TRUSTED to IOT
-set firewall ipv4 name trusted-iot default-action 'accept'
+# From TRUSTED to AV
+set firewall ipv4 name trusted-av default-action 'accept'
 
 # From TRUSTED to LAN
 set firewall ipv4 name trusted-lan default-action 'accept'

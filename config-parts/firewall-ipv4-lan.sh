@@ -4,9 +4,9 @@
 set firewall ipv4 name lan-guest default-action 'drop'
 set firewall ipv4 name lan-guest default-log
 
-# From LAN to IOT
-set firewall ipv4 name lan-iot default-action 'drop'
-set firewall ipv4 name lan-iot default-log
+# From LAN to AV
+set firewall ipv4 name lan-av default-action 'drop'
+set firewall ipv4 name lan-av default-log
 
 # From LAN to LOCAL
 set firewall ipv4 name lan-local default-action 'drop'

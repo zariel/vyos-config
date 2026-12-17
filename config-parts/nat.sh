@@ -7,7 +7,7 @@ set nat source rule 100 outbound-interface name 'eth3'
 set nat source rule 100 translation address 'masquerade'
 
 # Force DNS to the new VIP, preserving direct access to both DNS VIPs.
-set nat destination rule 200 description 'Force DNS for IoT'
+set nat destination rule 200 description 'Force DNS for AV'
 set nat destination rule 200 destination group address-group '!DNS_VIPS'
 set nat destination rule 200 destination port '53'
 set nat destination rule 200 inbound-interface name 'br40'
@@ -56,7 +56,7 @@ set nat destination rule 302 protocol 'udp'
 set nat destination rule 302 translation address '10.5.0.10'
 set nat destination rule 302 translation port '123'
 
-set nat destination rule 303 description 'Force NTP for IoT'
+set nat destination rule 303 description 'Force NTP for AV'
 set nat destination rule 303 destination address '!10.5.0.10'
 set nat destination rule 303 destination port '123'
 set nat destination rule 303 inbound-interface name 'br40'

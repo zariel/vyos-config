@@ -5,12 +5,12 @@
 # discovery and traceroute rely on. Rule 5 decides only who may start a ping,
 # following zone trust; pings to the gateway are rate limited.
 declare -A ping_targets=(
-    [local]='wan trusted lan servers iot roon guest containers transit'
-    [trusted]='local lan servers iot roon guest containers transit'
+    [local]='wan trusted lan servers av roon guest containers transit'
+    [trusted]='local lan servers av roon guest containers transit'
     [lan]='local servers transit'
-    [transit]='local trusted servers lan iot'
-    [servers]='local trusted iot transit'
-    [iot]='local'
+    [transit]='local trusted servers lan av'
+    [servers]='local trusted av transit'
+    [av]='local'
     [guest]='local'
     [roon]='local'
     [containers]='local'

@@ -41,34 +41,35 @@ set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-m
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-wifi ip-address '192.168.2.12'
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-wifi mac-address 'f8:4d:89:6c:71:db'
 
-# IoT VLAN
-set service dhcp-server shared-network-name IOT authoritative
-set service dhcp-server shared-network-name IOT ping-check
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 default-router '10.1.3.1'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 domain-name 'cbannister.casa'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 lease '28800'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 name-server '10.254.253.53'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 range 0 start '10.1.3.200'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 range 0 stop '10.1.3.254'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parameters 'ddns-updates on;'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 subnet-parameters 'ddns-domainname &quot;iot.dhcp.cbannister.casa.&quot;;'
+# AV VLAN
+set service dhcp-server shared-network-name AV authoritative
+set service dhcp-server shared-network-name AV ping-check
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 default-router '10.1.3.1'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 domain-name 'cbannister.casa'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 lease '28800'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 name-server '10.254.253.53'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 range 0 start '10.1.3.200'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 range 0 stop '10.1.3.254'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 subnet-parameters 'ddns-updates on;'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 subnet-parameters 'ddns-ttl 300;'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 subnet-parameters 'ddns-domainname &quot;av.dhcp.cbannister.casa.&quot;;'
 
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player ip-address '10.1.3.12'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping bluray-player mac-address 'b4:6c:47:de:91:b9'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-dock ip-address '10.1.3.55'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-dock mac-address '80:b5:4e:8f:29:03'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-remote ip-address '10.1.3.56'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping ufc-remote mac-address '34:90:ea:c9:0d:6e'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping coreelec ip-address '10.1.3.54'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping coreelec mac-address '90:0e:b3:fd:a1:46'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv ip-address '10.1.3.14'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-tv mac-address '58:fd:b1:69:d2:1b'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-shield ip-address '10.1.3.16'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-shield mac-address '48:b0:2d:2b:14:03'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping mrx740 ip-address '10.1.3.53'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping mrx740 mac-address '50:1e:2d:3e:39:48'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub ip-address '10.1.3.18'
-set service dhcp-server shared-network-name IOT subnet 10.1.3.0/24 static-mapping lounge-harmony-hub mac-address 'c8:db:26:10:c4:a7'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping bluray-player ip-address '10.1.3.12'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping bluray-player mac-address 'b4:6c:47:de:91:b9'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping ufc-dock ip-address '10.1.3.55'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping ufc-dock mac-address '80:b5:4e:8f:29:03'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping ufc-remote ip-address '10.1.3.56'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping ufc-remote mac-address '34:90:ea:c9:0d:6e'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping coreelec ip-address '10.1.3.54'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping coreelec mac-address '90:0e:b3:fd:a1:46'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping lounge-tv ip-address '10.1.3.14'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping lounge-tv mac-address '58:fd:b1:69:d2:1b'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping lounge-shield ip-address '10.1.3.16'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping lounge-shield mac-address '48:b0:2d:2b:14:03'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping mrx740 ip-address '10.1.3.53'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping mrx740 mac-address '50:1e:2d:3e:39:48'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping lounge-harmony-hub ip-address '10.1.3.18'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 static-mapping lounge-harmony-hub mac-address 'c8:db:26:10:c4:a7'
 
 set service dhcp-server shared-network-name UNTRUSTED authoritative
 set service dhcp-server shared-network-name UNTRUSTED ping-check

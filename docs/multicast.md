@@ -1,7 +1,7 @@
 # Multicast queriers
 
 VyOS owns the IPv4 IGMP and IPv6 MLD querier roles on trusted VLAN 20 and
-IoT VLAN 40. The ICX core passively snoops both protocols. IPv6 MLD also
+AV VLAN 40. The ICX core passively snoops both protocols. IPv6 MLD also
 runs on the dedicated OTBR and Matter controller VLANs 1100 and 1101.
 
 ## Supervised IPv4 querier on VyOS 1.4

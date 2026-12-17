@@ -61,7 +61,8 @@ set interfaces bonding bond0 vif 30 ip adjust-mss 'clamp-mss-to-pmtu'
 
 set interfaces bridge br40 address '10.1.3.1/24'
 set interfaces bridge br40 address 'fd74:f571:d3bd:40::1/64'
-set interfaces bridge br40 description 'IOT'
+set interfaces bonding bond0 vif 40 description 'AV'
+set interfaces bridge br40 description 'AV'
 set interfaces bridge br40 mtu 1500
 set interfaces bridge br40 ip adjust-mss 'clamp-mss-to-pmtu'
 

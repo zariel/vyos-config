@@ -8,9 +8,9 @@
 set firewall ipv4 name containers-guest default-action 'drop'
 set firewall ipv4 name containers-guest default-log
 
-# From CONTAINERS to IOT
-set firewall ipv4 name containers-iot default-action 'drop'
-set firewall ipv4 name containers-iot default-log
+# From CONTAINERS to AV
+set firewall ipv4 name containers-av default-action 'drop'
+set firewall ipv4 name containers-av default-log
 
 # From CONTAINERS to LAN
 set firewall ipv4 name containers-lan default-action 'drop'

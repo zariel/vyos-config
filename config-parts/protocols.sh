@@ -99,7 +99,7 @@ set protocols bgp address-family ipv4-unicast network '10.254.254.1/32'
 set protocols bgp address-family ipv4-unicast network '192.168.2.0/24'
 set protocols bgp address-family ipv6-unicast network '2001:db8:7150::1/128'
 
-# IPv4 IGMP queries are owned by VyOS on Trusted, IoT and ROON.
+# IPv4 IGMP queries are owned by VyOS on Trusted, AV and ROON.
 # The boot hook enables supervised pimd startup; see docs/multicast.md.
 set protocols pim interface bond0.20 passive
 set protocols pim interface bond0.20 igmp version 2
@@ -124,4 +124,4 @@ set protocols pim6 interface br40 mld interval 125
 # set protocols pim6 interface br40 mld max-response-time 10000
 
 # OTBR advertises its OMR route on VLAN 1100. Restricted RIO learning is
-# configured in matter-networks.sh; do not pin a static route to the old IoT IP.
+# configured in matter-networks.sh; do not pin a static route to the old AV IP.

@@ -87,12 +87,12 @@ set firewall ipv6 name local-trusted rule 110 destination port 'mdns'
 set firewall ipv6 name local-trusted rule 110 destination address 'ff02::fb'
 set firewall ipv6 name local-trusted rule 110 protocol 'udp'
 
-# From LOCAL to IOT
-set firewall ipv6 name local-iot rule 110 action 'accept'
-set firewall ipv6 name local-iot rule 110 description 'Rule: accept_mdns'
-set firewall ipv6 name local-iot rule 110 destination port 'mdns'
-set firewall ipv6 name local-iot rule 110 destination address 'ff02::fb'
-set firewall ipv6 name local-iot rule 110 protocol 'udp'
+# From LOCAL to AV
+set firewall ipv6 name local-av rule 110 action 'accept'
+set firewall ipv6 name local-av rule 110 description 'Rule: accept_mdns'
+set firewall ipv6 name local-av rule 110 destination port 'mdns'
+set firewall ipv6 name local-av rule 110 destination address 'ff02::fb'
+set firewall ipv6 name local-av rule 110 protocol 'udp'
 
 set firewall ipv6 name local-transit rule 15 action 'accept'
 set firewall ipv6 name local-transit rule 15 protocol 'tcp'
@@ -100,5 +100,5 @@ set firewall ipv6 name local-transit rule 15 source address '2001:db8:3099::1'
 set firewall ipv6 name local-transit rule 15 destination address '2001:db8:3099::2'
 set firewall ipv6 name local-transit rule 15 destination port '179'
 
-set firewall ipv6 name local-iot default-log
+set firewall ipv6 name local-av default-log
 set firewall ipv6 name local-trusted default-log

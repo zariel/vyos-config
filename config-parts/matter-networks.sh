@@ -16,7 +16,7 @@ set firewall zone matter interface 'br1101'
 # Add only the policies involving the new zones; preserve existing zone policy.
 for matter_zone in thread matter; do
     set firewall zone "${matter_zone}" default-action 'drop'
-    for matter_peer in guest iot lan local servers containers trusted transit wan thread matter; do
+    for matter_peer in guest av lan local servers containers trusted transit wan thread matter; do
         if [[ "${matter_peer}" == "${matter_zone}" ]]; then
             continue
         fi
@@ -71,17 +71,17 @@ set protocols pim6 interface br1100 mld interval '125'
 set protocols pim6 interface br1101 mld version '2'
 set protocols pim6 interface br1101 mld interval '125'
 
-# Never learn RAs on IoT. The controller network also uses forwarding mode
+# Never learn RAs on AV. The controller network also uses forwarding mode
 # without IPv6 autoconf, so its RAs are ignored.
 # scripts/interface-sysctls.sh sets accept_ra=0 on br40 at boot and after
 # each commit, for the reason given at br1100 below.
 
 # Interface reconfiguration can restore VyOS's forwarding-mode RA default.
-# Enforce the IoT RA boundary in the input policy as well, while retaining ND.
-set firewall ipv6 name iot-local rule 10 action 'drop'
-set firewall ipv6 name iot-local rule 10 description 'Ignore router advertisements from IoT'
-set firewall ipv6 name iot-local rule 10 protocol 'icmpv6'
-set firewall ipv6 name iot-local rule 10 icmpv6 type-name 'nd-router-advert'
+# Enforce the AV RA boundary in the input policy as well, while retaining ND.
+set firewall ipv6 name av-local rule 10 action 'drop'
+set firewall ipv6 name av-local rule 10 description 'Ignore router advertisements from AV'
+set firewall ipv6 name av-local rule 10 protocol 'icmpv6'
+set firewall ipv6 name av-local rule 10 icmpv6 type-name 'nd-router-advert'
 
 # Use the interface primitive to retain accept_ra=2 across bridge reconfiguration.
 # Suppress PIO/SLAAC, default-router and MTU learning; accept only /64 RIOs.
@@ -121,17 +121,17 @@ set firewall ipv6 name thread-matter rule 100 protocol 'udp'
 set firewall ipv6 name thread-matter rule 100 source address 'fd42:dfb5:24e4:1::/64'
 set firewall ipv6 name thread-matter rule 100 destination address 'fd74:f571:d3bd:1061::2'
 
-# Preserve support for Matter devices on the existing IoT Wi-Fi network.
-set firewall ipv6 name matter-iot rule 100 action 'accept'
-set firewall ipv6 name matter-iot rule 100 description 'Matter controller to IoT devices'
-set firewall ipv6 name matter-iot rule 100 protocol 'udp'
-set firewall ipv6 name matter-iot rule 100 source address 'fd74:f571:d3bd:1061::2'
-set firewall ipv6 name matter-iot rule 100 destination address 'fd74:f571:d3bd:40::/64'
-set firewall ipv6 name iot-matter rule 100 action 'accept'
-set firewall ipv6 name iot-matter rule 100 description 'IoT device reports to Matter controller'
-set firewall ipv6 name iot-matter rule 100 protocol 'udp'
-set firewall ipv6 name iot-matter rule 100 source address 'fd74:f571:d3bd:40::/64'
-set firewall ipv6 name iot-matter rule 100 destination address 'fd74:f571:d3bd:1061::2'
+# Preserve support for Matter devices on the existing AV Wi-Fi network.
+set firewall ipv6 name matter-av rule 100 action 'accept'
+set firewall ipv6 name matter-av rule 100 description 'Matter controller to AV devices'
+set firewall ipv6 name matter-av rule 100 protocol 'udp'
+set firewall ipv6 name matter-av rule 100 source address 'fd74:f571:d3bd:1061::2'
+set firewall ipv6 name matter-av rule 100 destination address 'fd74:f571:d3bd:40::/64'
+set firewall ipv6 name av-matter rule 100 action 'accept'
+set firewall ipv6 name av-matter rule 100 description 'AV device reports to Matter controller'
+set firewall ipv6 name av-matter rule 100 protocol 'udp'
+set firewall ipv6 name av-matter rule 100 source address 'fd74:f571:d3bd:40::/64'
+set firewall ipv6 name av-matter rule 100 destination address 'fd74:f571:d3bd:1061::2'
 
 # Trusted clients commission over the routed OMR and OTBR border-agent links.
 set firewall ipv6 name trusted-thread rule 100 action 'accept'
