@@ -1,6 +1,6 @@
 ---
 creation_rules:
-  - path_regex: .*\.sops\.env
+  - path_regex: .*\.sops\.(env|yaml)$
     # Personal, VyOS
     age: >-
       age122qkp0fzw7vva0eux7ncwjf2ct5vvuwckdj3zvwggr7eqryas3ysslc36f

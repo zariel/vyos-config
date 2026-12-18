@@ -147,3 +147,11 @@ set firewall ipv4 name local-transit rule 15 protocol 'tcp'
 set firewall ipv4 name local-transit rule 15 source address '10.254.0.0'
 set firewall ipv4 name local-transit rule 15 destination address '10.254.0.1'
 set firewall ipv4 name local-transit rule 15 destination port '179'
+
+# Signed VPN DNS updates go directly to the primary, bypassing the resolver VIP.
+set firewall ipv4 name local-transit rule 16 action 'accept'
+set firewall ipv4 name local-transit rule 16 description 'VPN DDNS to dns1'
+set firewall ipv4 name local-transit rule 16 protocol 'tcp_udp'
+set firewall ipv4 name local-transit rule 16 source address '10.254.0.0'
+set firewall ipv4 name local-transit rule 16 destination address '10.254.53.0'
+set firewall ipv4 name local-transit rule 16 destination port '53'

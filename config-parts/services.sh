@@ -66,3 +66,13 @@ set service router-advert interface bond0.20 route fd74:f571:d3bd::/48
 
 set service router-advert interface br40 prefix fd74:f571:d3bd:40::/64
 set service router-advert interface br40 route fd74:f571:d3bd::/48
+
+# Public vpn is a DNS-only alias for ipv4. Internal vpn has its own BIND zone.
+set service dns dynamic name vpn-internal address interface 'eth3'
+set service dns dynamic name vpn-internal host-name 'vpn.cbannister.casa'
+set service dns dynamic name vpn-internal ip-version 'ipv4'
+set service dns dynamic name vpn-internal protocol 'nsupdate'
+set service dns dynamic name vpn-internal server '10.254.53.0'
+set service dns dynamic name vpn-internal zone 'vpn.cbannister.casa'
+set service dns dynamic name vpn-internal key '/config/auth/vpn-ddns.key'
+set service dns dynamic name vpn-internal ttl '300'

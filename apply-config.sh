@@ -35,6 +35,14 @@ if [[ -f "/config/secrets.sops.env" ]]; then
   done
 fi
 
+# VyOS validates the nsupdate key path while loading the candidate.
+if ! "$dry_run"; then
+  bash /config/scripts/install-vpn-ddns-key.sh || exit 1
+elif [[ ! -s /config/auth/vpn-ddns.key ]]; then
+  echo "Run bash /config/scripts/install-vpn-ddns-key.sh before the first dry run" >&2
+  exit 1
+fi
+
 # Apply environment to container (configuration) files
 restart_containers=""
 while IFS= read -r -d '' file
