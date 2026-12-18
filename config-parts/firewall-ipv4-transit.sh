@@ -175,6 +175,13 @@ set firewall ipv4 name transit-servers rule 200 destination address 10.1.1.55
 set firewall ipv4 name transit-servers rule 200 source group network-group POD_NETS
 set firewall ipv4 name transit-servers rule 200 protocol tcp
 
+set firewall ipv4 name transit-servers rule 210 action accept
+set firewall ipv4 name transit-servers rule 210 description 'ComfyUI gateway mutual TLS'
+set firewall ipv4 name transit-servers rule 210 destination port 8443
+set firewall ipv4 name transit-servers rule 210 destination address 10.1.1.55
+set firewall ipv4 name transit-servers rule 210 source group network-group POD_NETS
+set firewall ipv4 name transit-servers rule 210 protocol tcp
+
 # From TRANSIT to LAN
 
 set firewall ipv4 name transit-lan default-log
