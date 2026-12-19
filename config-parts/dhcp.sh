@@ -48,6 +48,7 @@ set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 default-router
 set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 domain-name 'cbannister.casa'
 set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 lease '28800'
 set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 name-server '10.254.253.53'
+set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 ntp-server '10.5.0.10'
 set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 range 0 start '10.1.3.200'
 set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 range 0 stop '10.1.3.254'
 set service dhcp-server shared-network-name AV subnet 10.1.3.0/24 subnet-parameters 'ddns-updates on;'

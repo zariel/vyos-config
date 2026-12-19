@@ -72,6 +72,22 @@ set nat destination rule 304 protocol 'udp'
 set nat destination rule 304 translation address '10.5.0.10'
 set nat destination rule 304 translation port '123'
 
+set nat destination rule 306 description 'Force NTP for Automation'
+set nat destination rule 306 destination address '!10.5.0.10'
+set nat destination rule 306 destination port '123'
+set nat destination rule 306 inbound-interface name 'bond0.50'
+set nat destination rule 306 protocol 'udp'
+set nat destination rule 306 translation address '10.5.0.10'
+set nat destination rule 306 translation port '123'
+
+set nat destination rule 307 description 'Force NTP for Roon'
+set nat destination rule 307 destination address '!10.5.0.10'
+set nat destination rule 307 destination port '123'
+set nat destination rule 307 inbound-interface name 'bond0.60'
+set nat destination rule 307 protocol 'udp'
+set nat destination rule 307 translation address '10.5.0.10'
+set nat destination rule 307 translation port '123'
+
 # Preserve routed clients using the device's old NTP address during migration.
 set nat destination rule 305 description 'Legacy gateway NTP from routed hosts'
 set nat destination rule 305 destination address '10.254.254.1'
