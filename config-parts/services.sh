@@ -20,12 +20,8 @@ set service ntp allow-client address '10.0.0.0/8'
 set service ntp allow-client address '172.16.0.0/12'
 set service ntp allow-client address '192.168.0.0/16'
 delete service ntp server
-set service ntp server ptbtime1.ptb.de nts
-set service ntp server ptbtime2.ptb.de nts
-set service ntp server ptbtime3.ptb.de nts
-set service ntp server sth1.nts.netnod.se nts
-set service ntp server sth2.nts.netnod.se nts
-set service ntp server time.cloudflare.com nts
+# NTS servers wait on working WAN IPv6: chrony resolves them to IPv6, and with
+# any NTS source configured it refuses to select the unauthenticated pool.
 set service ntp server uk.pool.ntp.org pool
 
 # SSH server
