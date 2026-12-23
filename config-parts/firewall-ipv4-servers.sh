@@ -99,6 +99,12 @@ set firewall ipv4 name servers-transit rule 10 destination port '53'
 set firewall ipv4 name servers-transit rule 10 destination group address-group 'DNS_VIPS'
 set firewall ipv4 name servers-transit rule 10 protocol 'tcp_udp'
 
+set firewall ipv4 name servers-transit rule 20 action 'accept'
+set firewall ipv4 name servers-transit rule 20 description 'Fallback NTP on Beefchunk'
+set firewall ipv4 name servers-transit rule 20 destination address '10.1.254.1'
+set firewall ipv4 name servers-transit rule 20 destination port '123'
+set firewall ipv4 name servers-transit rule 20 protocol 'udp'
+
 set firewall ipv4 name servers-transit rule 130 action accept
 set firewall ipv4 name servers-transit rule 130 description 'Allow acces to TrueNAS NFS'
 set firewall ipv4 name servers-transit rule 130 source group address-group nfs_clients

@@ -76,6 +76,10 @@ set firewall group network-group DNS_SERVERS network 10.254.53.0/24
 set firewall group address-group DNS_VIPS address '10.254.253.53'
 set firewall group address-group DNS_VIPS address '172.53.53.53'
 
+# NTP servers clients may query directly: the gateway and Beefchunk.
+set firewall group address-group NTP_SERVERS address '10.5.0.10'
+set firewall group address-group NTP_SERVERS address '10.1.254.1'
+
 set firewall group address-group K8S_NODES address 10.254.1.1
 set firewall group address-group K8S_NODES address 10.254.1.3
 set firewall group address-group K8S_NODES address 10.254.1.5
