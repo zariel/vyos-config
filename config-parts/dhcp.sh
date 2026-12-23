@@ -36,8 +36,6 @@ set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 range 0 
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 subnet-parameters 'ddns-updates on;'
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 subnet-parameters 'ddns-domainname &quot;guest.dhcp.cbannister.casa.&quot;;'
 
-set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-eth ip-address '192.168.2.11'
-set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-eth mac-address '64:4b:f0:37:f6:78'
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-wifi ip-address '192.168.2.12'
 set service dhcp-server shared-network-name GUEST subnet 192.168.2.0/24 static-mapping chris-ably-laptop-wifi mac-address 'f8:4d:89:6c:71:db'
 
@@ -187,11 +185,6 @@ set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-ma
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-mapping pbs mac-address 'c4:65:16:19:a0:94'
 
 # vms
-set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-mapping nas ip-address '10.1.1.40'
-set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-mapping nas mac-address 'b8:59:9f:cf:ff:b3'
-set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-mapping postgres ip-address '10.1.1.41'
-set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-mapping postgres mac-address '52:f0:87:82:1f:2c'
-
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-mapping ash-vm ip-address '10.1.1.55'
 set service dhcp-server shared-network-name SERVERS subnet 10.1.1.0/24 static-mapping ash-vm mac-address 'BC:24:11:56:D2:B7'
 
