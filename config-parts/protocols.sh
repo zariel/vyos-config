@@ -90,7 +90,7 @@ set protocols bgp address-family ipv4-unicast network '192.168.2.0/24'
 # IPv4 IGMP queries are owned by VyOS on Trusted, AV and ROON.
 # The boot hook enables supervised pimd startup; see docs/multicast.md.
 set protocols pim interface bond0.20 passive
-set protocols pim interface bond0.20 igmp version 2
+set protocols pim interface bond0.20 igmp version 3
 set protocols pim interface bond0.20 igmp query-interval 125
 set protocols pim interface bond0.20 igmp query-max-response-time 10
 set protocols pim interface br40 passive
