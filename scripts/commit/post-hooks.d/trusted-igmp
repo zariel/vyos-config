@@ -1,0 +1,10 @@
+#!/bin/sh
+# FRR queries from every interface address. Only the VRRP owner should
+# query Trusted. Keep membership reports from the permanent address intact.
+# Replace our rules atomically on each commit.
+exec sudo -n nft -f - <<'NFT'
+add table ip trusted_igmp
+flush table ip trusted_igmp
+add chain ip trusted_igmp output { type filter hook output priority filter - 1; policy accept; }
+add rule ip trusted_igmp output oifname "bond0.20" ip saddr != 10.1.2.1 ip protocol igmp igmp type membership-query counter drop
+NFT

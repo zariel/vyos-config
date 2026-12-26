@@ -21,6 +21,9 @@ if ! patch --dry-run -R "$mdns_script" "$mdns_patch" >/dev/null 2>&1; then
     systemctl restart vyos-configd.service
 fi
 
+# Filter startup queries before the PIM interfaces come up.
+/config/scripts/commit/post-hooks.d/trusted-igmp || exit 1
+
 # Keep the IPv4 IGMP querier supervised alongside the existing FRR daemons.
 # VyOS 1.4 otherwise renders pimd=no even with protocols pim configured.
 frr_template=/usr/share/vyos/templates/frr/daemons.frr.tmpl
