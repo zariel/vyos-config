@@ -1,5 +1,12 @@
 #!/bin/vbash
 
+# From TRUSTED to AUTOMATION
+set firewall ipv4 name trusted-automation rule 100 action 'accept'
+set firewall ipv4 name trusted-automation rule 100 description 'Ulanzi AWTRIX web interface'
+set firewall ipv4 name trusted-automation rule 100 protocol 'tcp'
+set firewall ipv4 name trusted-automation rule 100 destination address '10.1.50.20'
+set firewall ipv4 name trusted-automation rule 100 destination port '80'
+
 # From TRUSTED to GUEST
 set firewall ipv4 name trusted-guest default-action 'drop'
 set firewall ipv4 name trusted-guest default-log
