@@ -99,6 +99,8 @@ set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 subne
 set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 subnet-parameters 'ddns-domainname &quot;automation.dhcp.cbannister.casa.&quot;;'
 set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 static-mapping levoit-purifier ip-address '10.1.50.19'
 set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 static-mapping levoit-purifier mac-address '04:83:08:1e:5b:98'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 static-mapping ulanzi ip-address '10.1.50.20'
+set service dhcp-server shared-network-name AUTOMATION subnet 10.1.50.0/24 static-mapping ulanzi mac-address '58:2a:bd:6a:1f:10'
 
 # ROON
 set service dhcp-server shared-network-name ROON authoritative
